@@ -30,6 +30,20 @@ export async function orNotFound<T>(request: Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * A refused request (401, 403, 404) → `fallback`, for content a page can render without. A token
+ * without `find` on a new type answers 403: logged, so the build and the page keep working.
+ */
+export async function orFallback<T>(request: Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await request;
+  } catch (error) {
+    if (!(error instanceof ApiError) || ![401, 403, 404].includes(error.status ?? 0)) throw error;
+    if (error.status !== 404) console.error(error.message);
+    return fallback;
+  }
+}
+
 export function getStrapiURL(path = ""): string {
   return `${env.NEXT_PUBLIC_STRAPI_API_URL}${path}`;
 }

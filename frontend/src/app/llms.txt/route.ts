@@ -44,6 +44,11 @@ export async function GET() {
       INTERNAL_ROUTES.HOME.path,
       `who ${site.siteName} is (${site.jobTitle}), with her profiles`,
     ),
+    page(
+      INTERNAL_ROUTES.SERVICES.label,
+      INTERNAL_ROUTES.SERVICES.path,
+      PAGE_SEO.SERVICES.description,
+    ),
     page(INTERNAL_ROUTES.BLOG.label, INTERNAL_ROUTES.BLOG.href(), LIST_SEO.BLOG.description),
     page(
       INTERNAL_ROUTES.CONFERENCES.label,

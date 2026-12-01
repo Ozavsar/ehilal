@@ -4,7 +4,9 @@ import { HOME_SEO, PERSON_KNOWS_ABOUT, type PageSeo } from "@/config/seo";
 import { OG_LOCALES, type ContentLanguage } from "@/lib/language";
 import { fitTitle, MAX_TITLE_LENGTH, stripSymbols } from "@/lib/seo-text";
 import { getSiteSettings } from "@/lib/services";
-import type { ICourse, IImage, ISiteSettings } from "@/types";
+import { INTERNAL_ROUTES } from "@/config/constants/app-routes";
+import { SERVICE_CATEGORIES } from "@/config/services";
+import type { ICourse, IImage, IService, ISiteSettings } from "@/types";
 
 interface OgImage {
   url: string;
@@ -266,6 +268,31 @@ export function courseListJsonLd(
         url: course.udemyURL,
         provider: { "@type": "Organization", name: "Udemy", sameAs: "https://www.udemy.com/" },
         instructor: { "@id": PERSON_ID },
+      },
+    })),
+  };
+}
+
+/** The services page's offers, provided by the Person */
+export function serviceListJsonLd(
+  services: Pick<IService, "title" | "summary" | "category" | "audience">[],
+): JsonLdNode {
+  return {
+    "@type": "ItemList",
+    itemListElement: services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        name: service.title,
+        description: service.summary,
+        serviceType: SERVICE_CATEGORIES[service.category].label,
+        audience: {
+          "@type": "Audience",
+          audienceType: service.audience === "organizations" ? "Organizations" : "Individuals",
+        },
+        provider: { "@id": PERSON_ID },
+        url: `${absoluteUrl(INTERNAL_ROUTES.SERVICES.path)}#${service.audience}`,
       },
     })),
   };

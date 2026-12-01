@@ -81,6 +81,14 @@ export const LIST_SEO = {
 } as const satisfies Record<"BLOG" | "VIDEOS" | "COURSES" | "CONFERENCES", ListPageSeo>;
 
 export const PAGE_SEO = {
+  SERVICES: {
+    title: "Legal Engineering, Training and Consulting",
+    description:
+      "Legal tech software, in-house training, consulting and talks by legal engineer Elif Hilal Kara for companies, law firms and individuals on law, Web3 and AI.",
+    ogTitle: "Services by Elif Hilal Kara",
+    cardTitle: "Services",
+    subtitle: "Legal tech, training, consulting and talks",
+  },
   CONTACT: {
     title: "Contact for Talks and Collaborations",
     description:

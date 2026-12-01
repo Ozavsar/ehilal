@@ -10,6 +10,8 @@ const listHref =
 export const INTERNAL_ROUTES = {
   HOME: { path: "/", label: "Home", icon: "home" },
 
+  SERVICES: { path: "/services", label: "Services", icon: "work" },
+
   CONFERENCES: {
     path: "/conferences",
     label: "Conferences",
@@ -69,9 +71,10 @@ const destination = (key: keyof typeof INTERNAL_ROUTES): NavDestination => ({
 export const MENUS = {
   // Every destination (the 404 page lists them)
   NAV: (Object.keys(INTERNAL_ROUTES) as (keyof typeof INTERNAL_ROUTES)[]).map(destination),
-  // The bar/rail: talks, videos and courses share "Learn" to keep to M3's 3–5 destinations
+  // The bar/rail, at M3's limit of 5 destinations: talks, videos and courses share "Learn"
   MAIN: [
     destination("HOME"),
+    destination("SERVICES"),
     destination("BLOG"),
     {
       key: "LEARN",

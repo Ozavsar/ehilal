@@ -96,6 +96,11 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // SVG company logos pass through the optimizer, so their CSS mask is same-origin (masks are
+    // fetched with CORS). Only the hosts below; served as a sandboxed attachment, never as a page.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: "https",

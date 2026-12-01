@@ -152,6 +152,59 @@ export interface IStrapiContactPage extends IPageTitle {
   form_recipient_email: string | null;
 }
 
+// Services page: who a service is for, what kind it is, how a company knows her
+export type ServiceAudience = "organizations" | "individuals";
+export type ServiceCategory = "software" | "training" | "consulting" | "speaking";
+export type CompanyRelation = "founder" | "in_house" | "client";
+
+export interface IServicesPage extends IPageTitle {
+  organizations_intro: string | null;
+  individuals_intro: string | null;
+  companies_title: string;
+  companies_intro: string | null;
+  cta_title: string;
+  cta_text: string;
+}
+
+export interface IStrapiService extends IStrapiPageEntry {
+  audience: ServiceAudience;
+  category: ServiceCategory;
+  title: string;
+  summary: string;
+  // One per line
+  offerings: string | null;
+}
+
+export interface IService extends Omit<IStrapiService, "offerings"> {
+  offerings: string[];
+}
+
+export interface IStrapiCompany extends IStrapiPageEntry {
+  name: string;
+  // Required in Strapi, but the file can be deleted from the media library
+  logo: Pick<IImage, "url" | "width" | "height"> | null;
+  url: string | null;
+  relation: CompanyRelation;
+  // What she did for a client, one flag per category
+  software: boolean | null;
+  training: boolean | null;
+  consulting: boolean | null;
+  speaking: boolean | null;
+  featured: boolean | null;
+}
+
+export interface ICompany extends IStrapiPageEntry {
+  name: string;
+  // An SVG or a transparent PNG: rendered as a single-colour silhouette
+  logo: Pick<IImage, "url" | "width" | "height">;
+  url: string | null;
+  relation: CompanyRelation;
+  // What she did for a client
+  categories: ServiceCategory[];
+  // Also shown in the home page strip
+  featured: boolean;
+}
+
 export interface IStrapiConference extends IStrapiBasePage {
   title: string;
   location: string;

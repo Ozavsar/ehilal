@@ -21,6 +21,10 @@ const MODEL_TAGS: Record<string, string[]> = {
   "conferences-page": ["conferences-title"],
   "courses-page": ["courses-title"],
   "videos-page": ["videos-title"],
+  "services-page": ["services-page"],
+  service: ["services"],
+  // Also the home page's logo strip
+  company: ["companies"],
 };
 
 function isValidKey(providedKey: string | null) {

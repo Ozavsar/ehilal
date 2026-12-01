@@ -6,9 +6,11 @@ export const ICON_NAMES = [
   "arrow_outward",
   "article",
   "auto_stories",
+  "check",
   "check_circle",
   "close",
   "co_present",
+  "code",
   "dark_mode",
   "error",
   "fullscreen",
@@ -16,6 +18,7 @@ export const ICON_NAMES = [
   "home",
   "language",
   "light_mode",
+  "lightbulb",
   "local_fire_department",
   "location_on",
   "lock",
@@ -31,6 +34,7 @@ export const ICON_NAMES = [
   "smart_display",
   "star",
   "toc",
+  "work",
   "zoom_in",
 ] as const;
 
