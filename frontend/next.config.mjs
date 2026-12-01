@@ -60,6 +60,10 @@ const nextConfig = {
   poweredByHeader: false,
   // `yarn dev` only: lets devices on the LAN open the dev server
   allowedDevOrigins: ["192.168.*.*"],
+  experimental: {
+    // Next's CLI nudges coding agents only about security upgrades
+    agentUpgrade: "security",
+  },
   async headers() {
     const headers = isProductionSite()
       ? securityHeaders
