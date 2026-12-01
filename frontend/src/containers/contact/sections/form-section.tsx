@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -61,6 +61,12 @@ export default function FormSection({ className = "" }: { className?: string }) 
     defaultValues,
   });
   const [toasterMounted, setToasterMounted] = useState(false);
+
+  // The services page links here with ?subject=<service>; read after load so the page stays static
+  useEffect(() => {
+    const subject = new URLSearchParams(window.location.search).get("subject")?.trim();
+    if (subject) form.setValue("subject", subject.slice(0, CONTACT_LIMITS.subject.max));
+  }, [form]);
 
   const showToast = (type: "success" | "error", message: string) => {
     setToasterMounted(true);

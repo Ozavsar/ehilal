@@ -3,11 +3,14 @@ import CustomButton from "@/components/custom-button";
 import SocialLinks from "@/components/social-links";
 import { INTERNAL_ROUTES } from "@/config/constants/app-routes";
 import { getSiteSettings } from "@/lib/services";
-import type { IStrapiHomePage } from "@/types";
+import type { ICompany, IStrapiHomePage } from "@/types";
+import CompaniesStrip from "./companies-strip";
 import { RevealWords } from "./reveal-words";
 
 interface IHomeContainerProps {
   content: IStrapiHomePage;
+  /** Logos under the actions */
+  companies: ICompany[];
 }
 
 // Portrait box ratio from expanded (840px) up, width / height
@@ -35,13 +38,14 @@ function getPortraitSizes({ width, height }: IStrapiHomePage["hero_image"]) {
 const countWords = (text: string | null | undefined) =>
   text?.split(/\s+/).filter(Boolean).length ?? 0;
 
-export default async function HomeContainer({ content }: IHomeContainerProps) {
+export default async function HomeContainer({ content, companies }: IHomeContainerProps) {
   const { hero_image: heroImage } = content;
   const { siteName, jobTitle } = await getSiteSettings();
 
   const introDelay =
     GREETING_DELAY + Math.round(countWords(content.greeting) * GREETING_STEP * 0.5);
   const actionsDelay = introDelay + 250;
+  const companiesDelay = actionsDelay + 150;
 
   return (
     // From 840px the hero extends under the transparent rail (negative margin, same padding) so the
@@ -122,6 +126,12 @@ export default async function HomeContainer({ content }: IHomeContainerProps) {
             <CustomButton href={INTERNAL_ROUTES.CONTACT.path} text="Get in touch" />
             <SocialLinks />
           </div>
+
+          <CompaniesStrip
+            companies={companies}
+            className="animate-hero-rise pt-4"
+            style={{ animationDelay: `${companiesDelay}ms` }}
+          />
         </div>
       </div>
     </main>
