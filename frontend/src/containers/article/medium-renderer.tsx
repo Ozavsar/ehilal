@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import type { IGalleryImage } from "@/components/full-screen-gallery";
 import { Icon } from "@/components/icon";
+import { CARD_SURFACE } from "@/components/ui/card";
 import { ArticleMorph, articleReveal } from "@/components/view-transitions";
 import type { ArticleTranslation } from "@/config/translations";
 import type { ContentLanguage } from "@/lib/language";
+import { cn } from "@/lib/utils";
 import type { IBlog, IMediumParagraph } from "@/types";
 import AnimatedImage from "./animated-image";
 import { ArticleLinkCard } from "./article-end";
@@ -360,7 +362,10 @@ export default function MediumRenderer({
             key={p.name}
             link={link}
             options={linkOptions}
-            className="not-prose bg-surface-container-highest text-on-surface state-layer my-8 flex items-center gap-4 rounded-md p-4 no-underline"
+            className={cn(
+              CARD_SURFACE,
+              "not-prose text-on-surface state-layer my-8 flex items-center gap-4 rounded-md p-4 no-underline",
+            )}
           >
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="type-title-medium line-clamp-2">{preview.title}</span>
@@ -395,7 +400,10 @@ export default function MediumRenderer({
               href={document.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="not-prose bg-surface-container-highest text-on-surface state-layer my-8 flex items-center gap-4 rounded-md p-4 no-underline"
+              className={cn(
+                CARD_SURFACE,
+                "not-prose text-on-surface state-layer my-8 flex items-center gap-4 rounded-md p-4 no-underline",
+              )}
             >
               <Icon name="picture_as_pdf" className="text-primary shrink-0" />
               <span className="min-w-0 flex-1">

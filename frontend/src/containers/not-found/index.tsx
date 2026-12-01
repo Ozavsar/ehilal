@@ -1,8 +1,10 @@
 import NavLink from "@/components/header/nav-link";
 import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui/button";
+import { CARD_SURFACE } from "@/components/ui/card";
 import { NAV_TOP } from "@/components/view-transitions";
 import { INTERNAL_ROUTES, MENUS } from "@/config/constants/app-routes";
+import { cn } from "@/lib/utils";
 import type { IImage } from "@/types";
 import { LostPlanet } from "./lost-planet";
 
@@ -61,9 +63,12 @@ export default function NotFoundView({ image }: { image: IImage | null | undefin
               <NavLink
                 href={href}
                 transitionTypes={[NAV_TOP]}
-                className="state-layer bg-surface-container-highest text-on-surface outline-primary flex h-full flex-col items-center gap-2 rounded-md px-3 py-4 focus-visible:outline-3 focus-visible:outline-offset-2"
+                className={cn(
+                  CARD_SURFACE,
+                  "state-layer text-on-surface outline-primary flex h-full flex-col items-center gap-2 rounded-md px-3 py-4 focus-visible:outline-3 focus-visible:outline-offset-2",
+                )}
               >
-                <span className="bg-surface text-primary grid size-10 place-items-center rounded-full">
+                <span className="bg-surface-container dark:bg-surface text-primary grid size-10 place-items-center rounded-full">
                   <Icon name={icon} />
                 </span>
                 <span className="type-title-small">{label}</span>
