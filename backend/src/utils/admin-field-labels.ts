@@ -82,6 +82,108 @@ export const ADMIN_FIELD_LABELS: LabelMap = {
       placeholder: "ad@ornek.com",
     },
   },
+  "api::services-page.services-page": {
+    ...PAGE_TITLE,
+    organizations_intro: {
+      label: "Kurumsal giriş",
+      description:
+        'Hizmetlerde "Organizations" sekmesi seçiliyken kartların üstünde görünen tek cümle; boşsa gösterilmez.',
+    },
+    individuals_intro: {
+      label: "Bireysel giriş",
+      description:
+        'Hizmetlerde "Individuals" sekmesi seçiliyken kartların üstünde görünen tek cümle; boşsa gösterilmez.',
+    },
+    companies_title: {
+      label: "Kurumlar başlığı",
+      description: "Logo duvarının başlığı; ana sayfadaki logo şeridi bu bölüme bağlanır.",
+    },
+    companies_intro: {
+      label: "Kurumlar metni",
+      description: "Kurumlar başlığının altındaki kısa açıklama; boşsa gösterilmez.",
+    },
+    cta_title: {
+      label: "Kapanış başlığı",
+      description: "Sayfanın sonundaki roketli kutunun başlığı.",
+    },
+    cta_text: {
+      label: "Kapanış metni",
+      description: 'Kapanış başlığının altındaki metin; altında iletişim sayfasına giden "Get in touch" butonu var.',
+    },
+  },
+  "api::service.service": {
+    title: {
+      label: "Hizmet adı",
+      description:
+        'Hizmet kartının başlığı; kartın "Ask about this" butonu iletişim formunun konusunu bu adla doldurur.',
+    },
+    audience: {
+      label: "Kime",
+      description: "Kartın hangi sekmede görüneceği: kurumlar (organizations) ya da bireyler (individuals).",
+    },
+    category: {
+      label: "Hizmet türü",
+      description:
+        "Kartın ikonu ve etiketi: yazılım, eğitim, danışmanlık ya da konuşma; eğitim kartı kurslara, konuşma kartı konferanslara da bağlanır.",
+    },
+    summary: {
+      label: "Özet",
+      description: "Başlığın altındaki bir iki cümlelik açıklama.",
+    },
+    offerings: {
+      label: "Maddeler",
+      description: "Kartta tik işaretleriyle listelenen maddeler; her satıra bir madde yazın, boş satırlar atlanır.",
+    },
+    order: {
+      label: "Sıra",
+      description: "Aynı sekmedeki kartların sırası; küçük sayı önce gelir.",
+    },
+  },
+  "api::company.company": {
+    name: {
+      label: "Kurum adı",
+      description: "Logonun altında görünen ad; bağlantı verilmişse kurumun sitesine gider.",
+    },
+    logo: {
+      label: "Logo",
+      description:
+        "Şeffaf arka planlı SVG ya da PNG; sitede paletin renginde tek renk gösterilir, açık temada üzerine gelince kendi renkleri görünür. Müşteri logoları için kurumun izni alınmalı.",
+    },
+    url: {
+      label: "Web sitesi",
+      description: `Kurumun sitesi; boşsa kart bağlantısız kalır. ${URL_RULE}`,
+      placeholder: "https://ornek.com",
+    },
+    relation: {
+      label: "İlişki",
+      description:
+        'Kurucu ortak (founder), çalışan (in_house) ya da müşteri (client). Müşterilerde aşağıda işaretlenen hizmetler, ötekilerde "Co-founder" ya da "In-house" etiketi görünür.',
+    },
+    software: {
+      label: "Yazılım verildi",
+      description: 'Müşteri kartının etiketinde "Software" yazar.',
+    },
+    training: {
+      label: "Eğitim verildi",
+      description: 'Müşteri kartının etiketinde "Training" yazar.',
+    },
+    consulting: {
+      label: "Danışmanlık verildi",
+      description: 'Müşteri kartının etiketinde "Consulting" yazar.',
+    },
+    speaking: {
+      label: "Konuşma yapıldı",
+      description: 'Müşteri kartının etiketinde "Speaking" yazar.',
+    },
+    featured: {
+      label: "Ana sayfada göster",
+      description: "Ana sayfadaki logo şeridinde de görünür; en fazla altı-yedi kurum seçin.",
+    },
+    order: {
+      label: "Sıra",
+      description: "Logo duvarındaki ve şeritteki sıra; küçük sayı önce gelir.",
+    },
+  },
   "api::not-found-page.not-found-page": {
     image: {
       label: "Astronot görseli",

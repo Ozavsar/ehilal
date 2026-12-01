@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "services_pages",
+  "info": {
+    "singularName": "services-page",
+    "pluralName": "services-pages",
+    "displayName": "Services Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "page_title": {
+      "type": "string",
+      "required": true
+    },
+    "page_title_background": {
+      "type": "string",
+      "required": true
+    },
+    "organizations_intro": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "individuals_intro": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "companies_title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "companies_intro": {
+      "type": "text",
+      "maxLength": 240
+    },
+    "cta_title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "cta_text": {
+      "type": "text",
+      "required": true,
+      "maxLength": 240
+    }
+  }
+}

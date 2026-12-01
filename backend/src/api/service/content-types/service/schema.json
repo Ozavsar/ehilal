@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "audience": {
+      "type": "enumeration",
+      "enum": ["organizations", "individuals"],
+      "required": true,
+      "default": "organizations"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["software", "training", "consulting", "speaking"],
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 240
+    },
+    "offerings": {
+      "type": "text",
+      "maxLength": 800
+    },
+    "order": {
+      "type": "integer",
+      "min": 0,
+      "default": 0
+    }
+  }
+}
