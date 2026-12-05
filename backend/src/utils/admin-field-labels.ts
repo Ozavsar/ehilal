@@ -147,7 +147,7 @@ export const ADMIN_FIELD_LABELS: LabelMap = {
     logo: {
       label: "Logo",
       description:
-        "Şeffaf arka planlı SVG ya da PNG; sitede paletin renginde tek renk gösterilir, açık temada üzerine gelince kendi renkleri görünür. Müşteri logoları için kurumun izni alınmalı.",
+        "Tercihen şeffaf arka planlı SVG ya da PNG, kenar boşluğu kırpılmış. Sitede paletin renginde gösterilir: koyu ve renkli kısımlar boyanır, beyaz kısımlar boşluk olarak kalır; açık temada üzerine gelince kendi renkleri görünür. Koyu zemin için hazırlanmış beyaz logolar görünmez. Müşteri logoları için kurumun izni alınmalı.",
     },
     url: {
       label: "Web sitesi",

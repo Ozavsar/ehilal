@@ -195,7 +195,7 @@ export interface IStrapiCompany extends IStrapiPageEntry {
 
 export interface ICompany extends IStrapiPageEntry {
   name: string;
-  // An SVG or a transparent PNG: rendered as a single-colour silhouette
+  // Rendered in one palette colour; white parts and backgrounds drop out
   logo: Pick<IImage, "url" | "width" | "height">;
   url: string | null;
   relation: CompanyRelation;
